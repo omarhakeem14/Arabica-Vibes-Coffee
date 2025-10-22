@@ -1,0 +1,502 @@
+/*
+    🎨 الألوان المطلوبة (تم تعديلها للاحترافية):
+    الخلفية الأساسية: #f9f6f1 (أوف وايت دافئ).
+    اللون الرئيسي: #3c2f21 (بني غامق للخطوط والعناوين).
+    اللون الثانوي: #a58f70 (بني فاتح/ذهبي دافئ للأزرار).
+*/
+
+:root {
+    --primary-color: #3c2f21;
+    --secondary-color: #a58f70;
+    --background-color: #f9f6f1;
+    --text-color: #333;
+    --light-text-color: #fff;
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* Base Styles & Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    text-align: right; 
+    direction: rtl; /* لضمان دعم اللغة العربية بشكل كامل */
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+img {
+    max-width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* لضمان تغطية الصورة للمساحة دون تشوه */
+}
+
+/* Utility Classes */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 100px 0; /* زيادة التباعد الرأسي */
+}
+
+.section-title {
+    font-size: 3em;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 60px;
+    font-weight: 800; /* خط سميك للعناوين */
+    letter-spacing: 1px;
+}
+
+/* Buttons */
+.cta-btn, .buy-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 50px; /* جعل الأزرار دائرية أكثر */
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    text-align: center;
+    border: 2px solid transparent;
+    text-transform: uppercase;
+}
+
+.primary-btn {
+    background-color: var(--secondary-color);
+    color: var(--light-text-color);
+    border-color: var(--secondary-color);
+}
+
+.primary-btn:hover {
+    background-color: #8c785b; /* أغمق قليلاً عند التحويم */
+    border-color: #8c785b;
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--light-text-color);
+    border-color: var(--light-text-color);
+}
+
+.secondary-btn:hover {
+    background-color: var(--light-text-color);
+    color: var(--primary-color);
+}
+
+.buy-btn {
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    cursor: pointer;
+    font-size: 1em;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.buy-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* ☕ Hero Section Styles ☕ */
+.hero-section {
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--light-text-color);
+    position: relative;
+}
+
+/* Darker, softer overlay */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.55); 
+    z-index: 5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+}
+
+.logo-box {
+    padding: 10px 20px;
+    background-color: rgba(60, 47, 33, 0.8); /* خلفية شفافة للوجو */
+    display: inline-block;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 2.5em;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--secondary-color);
+    margin: 0;
+}
+
+.tagline {
+    font-size: 2.5em;
+    margin-bottom: 60px;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.cta-buttons a {
+    margin: 0 15px;
+}
+
+/* 📖 About Section Styles 📖 */
+.about-section {
+    background-color: #fff;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    text-align: right;
+}
+
+.about-text .section-title {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.about-text p {
+    font-size: 1.15em;
+    color: #555;
+    line-height: 1.8;
+}
+
+.about-image {
+    height: 400px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.rounded-img {
+    border-radius: 10px;
+}
+
+/* 🛍️ Products Section Styles 🛍️ */
+.products-section {
+    background-color: var(--background-color);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background-color: var(--light-text-color);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    height: 250px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.product-name {
+    font-size: 1.6em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.product-description {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* 💬 Testimonials Section Styles 💬 */
+.testimonials-section {
+    background-color: #fff;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.testimonial-card {
+    padding: 35px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    text-align: right;
+    background-color: var(--background-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    direction: rtl; /* لضمان ترتيب الصورة والاسم بشكل صحيح */
+}
+
+.customer-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--secondary-color);
+}
+
+.customer-name {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.2em;
+}
+
+.review-text {
+    font-style: italic;
+    color: #555;
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+/* 📧 Newsletter Section Styles 📧 */
+.newsletter-section {
+    text-align: center;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 80px 0;
+}
+
+.newsletter-section .section-title {
+    color: var(--secondary-color);
+}
+
+.newsletter-text {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-form input[type="email"] {
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    flex-grow: 1;
+    font-size: 1em;
+    direction: ltr; /* لجعل الإدخال من اليسار لليمين */
+    text-align: left;
+}
+
+.newsletter-form button {
+    padding: 15px 30px;
+}
+
+/* 🌐 Footer Styles 🌐 */
+.footer {
+    background-color: #2a2a2a; /* لون داكن أكثر احترافية */
+    color: #ccc;
+    padding: 40px 0 20px;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-links a {
+    color: #ccc;
+    margin: 0 20px;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    color: var(--secondary-color);
+}
+
+.social-icons {
+    margin: 25px 0;
+}
+
+.social-icons a {
+    color: #ccc;
+    font-size: 1.8em;
+    margin: 0 12px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--secondary-color);
+}
+
+.copyright {
+    font-size: 0.9em;
+    color: #999;
+}
+
+/* 📱 Responsive Design 📱 */
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .about-text .section-title {
+        text-align: center;
+    }
+
+    .about-image {
+        order: -1; 
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 2.2em;
+        margin-bottom: 40px;
+    }
+    
+    .tagline {
+        font-size: 1.8em;
+    }
+
+    .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .cta-buttons a {
+        margin: 0;
+    }
+
+    /* Newsletter Form */
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form button {
+        width: 100%;
+        padding: 15px 0;
+    }
+
+    /* Footer */
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/*
+    ... (الجزء الأولي من CSS يبقى كما هو) ...
+*/
+
+/* Buttons */
+.cta-btn, .buy-btn {
+    /* ... (التنسيق السابق) ... */
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.2s; /* إضافة transform */
+}
+
+/* ... (Hero Section & About Section تبقى كما هي) ... */
+
+/* 🛍️ Products Section Styles 🛍️ */
+.product-card {
+    /* ... (التنسيق السابق) ... */
+    /* التعديل: إزالة التحويل الجاهز من هنا لتركيز الحركة على التحويل الذي أضفناه في JS */
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.product-card:hover {
+    transform: translateY(-12px) scale(1.02); /* تأثير صعود أكبر عند التحويم */
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+.product-image img {
+    transition: transform 0.5s; /* حركة الصورة الداخلية عند التحويم */
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+/* 💬 Testimonials Section Styles 💬 */
+.testimonial-card {
+    /* ... (التنسيق السابق) ... */
+    transition: box-shadow 0.3s;
+}
+
+.testimonial-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+/* 📧 Newsletter Section Styles 📧 */
+/* ... (التنسيق السابق) ... */
+.feedback-message {
+    margin-top: 15px;
+    font-weight: 600;
+    transition: opacity 0.5s;
+}
+
+/* 🚀 Scroll Reveal Setup (مهم لجعل الحركة تعمل) 🚀 */
+.scroll-reveal {
+    opacity: 0; /* جعل العناصر غير مرئية في البداية */
+}
+
+.animate__fadeInUp {
+    opacity: 1; /* بعد إضافة الكلاس من JS، تصبح مرئية مع الحركة */
+}
+
+/* ... (Responsive Design) ... */
